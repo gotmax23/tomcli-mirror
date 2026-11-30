@@ -7,7 +7,7 @@ from __future__ import annotations
 import enum
 import io
 import sys
-from collections.abc import Iterator, Mapping, MutableMapping
+from collections.abc import Generator, Mapping, MutableMapping
 from contextlib import contextmanager
 from types import ModuleType
 from typing import IO, Any, TypeVar
@@ -80,7 +80,7 @@ else:
 
 
 @contextmanager
-def _get_stream(fp: IO[bytes], backend: Reader | Writer) -> Iterator[IO[Any]]:
+def _get_stream(fp: IO[bytes], backend: Reader | Writer) -> Generator[IO[Any]]:
     if backend in NEEDS_STR:
         fp.flush()
         wrapper = io.TextIOWrapper(fp, "utf-8")

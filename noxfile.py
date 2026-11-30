@@ -49,8 +49,10 @@ def install(session: nox.Session, *args: str, editable: bool = False, **kwargs: 
     session.install(*args, **kwargs)
 
 
-def git(session: nox.Session, *args: StrPath, **kwargs: Any):
-    return session.run("git", *args, **kwargs, external=True)
+def git(session: nox.Session, *args: StrPath, **kwargs: Any) -> Any:
+    return session.run(
+        "git", *args, **kwargs, external=True
+    )  # pyright: ignore[reportUnknownVariableType]
 
 
 # General

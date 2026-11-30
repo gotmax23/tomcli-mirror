@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import re
 import sys
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Generator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import Enum
@@ -42,7 +42,7 @@ CLICK_82 = tuple(map(int, metadata.version("click").split(".")[:2])) >= (8, 2)
 
 
 @contextmanager
-def _std_cm(path: str, dash_stream: IO[AnyStr], mode: str) -> Iterator[IO[AnyStr]]:
+def _std_cm(path: str, dash_stream: IO[AnyStr], mode: str) -> Generator[IO[AnyStr]]:
     if str(path) == "-":
         yield dash_stream
     else:
@@ -206,7 +206,7 @@ def _get_metavar(arg: click.Argument) -> str:
     if arg.metavar is not None:
         metavar = arg.metavar
     else:
-        metavar = cast(str, arg.name).upper()
+        metavar = arg.name.upper()
     return metavar.removesuffix("...")
 
 
