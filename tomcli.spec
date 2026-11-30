@@ -40,7 +40,7 @@ URL:            https://sr.ht/~gotmax23/tomcli
 Source0:        %{furl}/refs/download/v%{version}/tomcli-%{version}.tar.gz
 
 BuildArch:      noarch
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  python3-devel
 %if %{with manpages}
 BuildRequires:  scdoc

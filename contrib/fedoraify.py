@@ -8,6 +8,7 @@
 Sync the upstream specfile with downstream.
 Include gpg signature and verify it.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -31,7 +32,7 @@ def main():
             sources.insert_numbered(2, "https://meta.sr.ht/~gotmax23.pgp")
         with spec.sections() as sections:
             prep = sections.prep
-            prep.insert(0, "%gpgverify -d0 -s1 -k2")
+            prep.insert(0, "%openpgpverify -d0 -s1 -k2")
 
 
 if __name__ == "__main__":
