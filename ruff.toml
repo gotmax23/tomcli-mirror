@@ -37,6 +37,8 @@ ignore = [
     # if-else-block-instead-of-if-exp
     # This often makes code less readable
     "SIM108",
+    # PLR0917 Too many positional arguments
+    "PLR0917",
 ]
 
 [lint.extend-per-file-ignores]
