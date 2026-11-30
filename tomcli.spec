@@ -30,7 +30,7 @@ PATH=%{buildroot}%{_bindir}:${PATH}
 %endif
 
 Name:           tomcli
-Version:        0.10.1
+Version:        0.10.2
 Release:        1%{?dist}
 Summary:        CLI for working with TOML files. Pronounced "tom clee."
 
@@ -140,6 +140,9 @@ test "${newname}" = "not-tomcli"
 
 
 %changelog
+* Mon Nov 30 2026 Maxwell G <maxwell@gtmx.me> - 0.10.2-1
+- Release 0.10.2.
+
 * Thu Jul 31 2025 Maxwell G <maxwell@gtmx.me> - 0.10.1-1
 - Release 0.10.1.
 

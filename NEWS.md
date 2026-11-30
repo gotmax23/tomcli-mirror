@@ -6,6 +6,12 @@ SPDX-License-Identifier: MIT
 NEWS
 =======
 
+## 0.10.2 - 2026-11-30 <a id='0.10.2'></a>
+
+- doc: remove manpage inaccuracy
+- Allow building with flit_core 4
+- Add official support for Python 3.15
+
 ## 0.10.1 - 2025-07-31 <a id='0.10.1'></a>
 
 ### Fixes
